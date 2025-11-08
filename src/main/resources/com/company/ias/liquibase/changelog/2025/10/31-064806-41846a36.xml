@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="IAS">
+        <createTable tableName="ADMIN">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_ADMIN"/>
+            </column>
+            <column name="FIRESTORE_ID" type="VARCHAR(255)"/>
+            <column name="ADMIN_NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="EMAIL" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="PASSWORD_" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ROLE_" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="IAS">
+        <createTable tableName="APPLICANT">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_APPLICANT"/>
+            </column>
+            <column name="FIRESTORE_ID" type="VARCHAR(255)"/>
+            <column name="FNAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LNAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="EMAIL" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="PASSWORD_" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="BIRTH_DATE" type="DATE"/>
+            <column name="NATIONALITY" type="VARCHAR(255)"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="IAS">
+        <createTable tableName="FORM">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_FORM"/>
+            </column>
+            <column name="FIRESTORE_ID" type="VARCHAR(255)"/>
+            <column name="FORM_NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DESCRIPTION" type="CLOB"/>
+            <column name="CONTENT" type="CLOB"/>
+            <column name="FORM_DATA" type="CLOB"/>
+            <column name="STATUS_" type="VARCHAR(255)"/>
+            <column name="FORM_VERSION" type="VARCHAR(255)"/>
+            <column name="CREATED_AT" type="DATETIME"/>
+            <column name="SUBMITTED_AT" type="DATETIME"/>
+            <column name="APPLICANT_ID" type="UUID"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="4" author="IAS">
+        <createTable tableName="REVIEW">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_REVIEW"/>
+            </column>
+            <column name="FIRESTORE_ID" type="VARCHAR(255)"/>
+            <column name="ADMIN_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="FORM_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="COMMENTS" type="CLOB"/>
+            <column name="REVIEW_STATUS" type="VARCHAR(255)"/>
+            <column name="REVIEWED_AT" type="DATETIME"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="5" author="IAS">
+        <createIndex indexName="IDX_ADMIN_EMAIL" tableName="ADMIN" unique="true">
+            <column name="EMAIL"/>
+        </createIndex>
+    </changeSet>
+    <changeSet id="6" author="IAS">
+        <createIndex indexName="IDX_APPLICANT_EMAIL" tableName="APPLICANT" unique="true">
+            <column name="EMAIL"/>
+        </createIndex>
+    </changeSet>
+    <changeSet id="7" author="IAS">
+        <addForeignKeyConstraint baseColumnNames="APPLICANT_ID" baseTableName="FORM"
+                                 constraintName="FK_FORM_ON_APPLICANT" referencedColumnNames="ID"
+                                 referencedTableName="APPLICANT"/>
+    </changeSet>
+    <changeSet id="8" author="IAS">
+        <addForeignKeyConstraint baseColumnNames="ADMIN_ID" baseTableName="REVIEW" constraintName="FK_REVIEW_ON_ADMIN"
+                                 referencedColumnNames="ID" referencedTableName="ADMIN"/>
+    </changeSet>
+    <changeSet id="9" author="IAS">
+        <addForeignKeyConstraint baseColumnNames="FORM_ID" baseTableName="REVIEW" constraintName="FK_REVIEW_ON_FORM"
+                                 referencedColumnNames="ID" referencedTableName="FORM"/>
+    </changeSet>
+</databaseChangeLog>
