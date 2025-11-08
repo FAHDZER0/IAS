@@ -1,0 +1,42 @@
+Goal: generate a complete Java Gradle project for a Jmix + Vaadin Flow UI web application with package `com.company.ias`. The generated project must build with Gradle and run via `./gradlew bootRun` on Windows. Create all source files, resources, Gradle files, and minimal frontend files required. Make file contents consistent and runnable. Follow these exact requirements:
+
+Project metadata and tooling:
+- Project root name: IAS
+- Build system: Gradle with Gradle wrapper (include `gradlew` and `gradlew.bat` wrappers and `gradle/wrapper/*` files).
+- Java version: 17 (compile and source compatibility).
+- Spring Boot: 3.5.6 (use dependency management compatible with Vaadin/Jmix).
+- Vaadin: 24.7.12 (use vaadin-spring-boot-starter corresponding artifacts)
+- Jmix Flow UI: include required jmix libraries. If uncertain, include minimal Jmix FlowUI dependencies but prefer plain Vaadin wiring if version conflicts arise.
+- GroupId / package: `com.company.ias`.
+
+Repository layout and required files (create these exact files):
+- `build.gradle` — complete Gradle build with dependencies and tasks for Vaadin frontend build (at minimum include `org.springframework.boot:spring-boot-starter-web`, `com.vaadin:vaadin-spring-boot-starter:24.7.12`, Jmix flowui artifacts, `hibernate-validator`, and `jakarta.*` as needed). Set Java toolchain to 17.
+- `settings.gradle`
+- `gradle.properties` with sensible defaults
+- `gradle/wrapper/gradle-wrapper.properties` (use a recent Gradle, e.g., 8.x).
+- `src/main/java/com/company/ias/IASApplication.java` — Spring Boot main class (with main method).
+- `src/main/java/com/company/ias/entity/Admin.java` — JPA entity with validation annotations and a `@PrePersist` that sets defaults.
+- `src/main/java/com/company/ias/entity/Applicant.java` — basic entity.
+- `src/main/java/com/company/ias/view/admin/AdminListView.java` — Vaadin/Jmix view class mapped to route `@Route("admin-list")`. Include a Button with id `syncFromFirestoreBtn` and a matching `@Subscribe` method signature or direct click listener.
+- `src/main/java/com/company/ias/view/admin/AdminListView2.java` — optional second view with distinct route `@Route("admin-list-2")`.
+- `src/main/resources/application.properties` — include server.port=8080 and vaadin dev configs.
+- `src/main/resources/menu.xml` — ensure menu entries reference only existing views.
+- `README.md` with build/run instructions.
+
+Important behavior and fixes (ensure generated code avoids the errors):
+- Unique @Route values across all views.
+- Menu config references only existing views.
+- @Subscribe usages match declared component ids and method signatures, or use direct click listeners.
+- Admin entity persist must pass Bean Validation by default (either defaults set in `@PrePersist` or constraints removed for fields that cannot be satisfied automatically).
+
+Testing/verification for Claude to run before finishing generation:
+1. `./gradlew clean build -x test` should succeed.
+2. `./gradlew bootRun` should start Tomcat and let the app initialize without AmbiguousRouteConfigurationException or NoSuchViewException.
+3. After boot, `/admin-list` responds without server-side view initialization errors.
+4. Include a short test that persists an `Admin` entity into H2 and ensures no ConstraintViolationException on save.
+
+Developer notes:
+- If Jmix versions are strict and you cannot find a version matching Vaadin 24 and Spring Boot 3.5.6, prefer plain Vaadin wiring and include a comment where to swap in Jmix artifacts.
+- Output all created files with content and a short build log showing `BUILD SUCCESS` when `build` runs.
+
+Stop after creating the working project files and test outputs.
